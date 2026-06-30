@@ -1,0 +1,27 @@
+[project]
+name = "ariad-workshop"
+version = "0.1.0"
+description = "Ariad Workshop — Oracle SQL utilities and database administration tools"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Jeff Pell" },
+]
+
+[project.optional-dependencies]
+oracle = [
+    "oracledb>=2.0.0",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
